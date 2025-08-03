@@ -75,7 +75,7 @@ class YouTubeDownloader:
 
     def __init__(self, root):
         self.root = root
-        self.lang_code = "bs"  # default jezik Bosanski
+        self.lang_code = "bs"  
         self.strings = self.LANGUAGES[self.lang_code]
 
         self.root.title(self.strings["title"])
@@ -198,18 +198,12 @@ class YouTubeDownloader:
         self.download_btn.config(text=self.strings["download_selected"])
         self.folder_label_var.set(str(self.download_folder))
         # Update labels and combobox values
-        # We'll just recreate the sort combo values to new language
         self.sort_combo.config(values=[self.strings["views"], self.strings["upload_date"], self.strings["duration"]])
         # Update sort_var default if needed
         if self.sort_var.get() not in self.sort_combo['values']:
             self.sort_var.set(self.strings["views"])
-        # Update other labels by recreating the interface texts
-        # The simplest way is to recreate interface, but here just update what we can
-        # Not perfect but good enough for demo
-        # TODO: For full localization, better design is recommended
-
-        # Update static labels (by searching them)
-        # This requires saving refs on init; to keep code short we'll skip this now
+        
+ 
 
         self.status_var.set(self.strings["status_ready"])
 
@@ -322,7 +316,7 @@ class YouTubeDownloader:
         if not self.video_list:
             return
 
-        # Prevedi nazive nazad u eng (za jednostavniju logiku)
+        
         key_map_bs_en = {
             self.LANGUAGES["bs"]["views"]: 'views',
             self.LANGUAGES["bs"]["upload_date"]: 'upload_date',
@@ -395,7 +389,7 @@ class YouTubeDownloader:
         threading.Thread(target=self.download_thread, args=(self.download_folder, pattern)).start()
 
     def progress_hook(self, d):
-        # This is called repeatedly by yt_dlp with progress info
+
         if d['status'] == 'downloading':
             if 'total_bytes' in d and d['total_bytes'] and 'downloaded_bytes' in d:
                 try:
